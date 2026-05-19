@@ -20,7 +20,7 @@ public class BlogViewController {
     private final BlogService blogService;
 
     // 게시글 목록 뷰
-    @GetMapping({"/article", "/articles"})
+    @GetMapping("/article")
     public String getArticles(Model model) {
 
         List<ArticleResponse> articles =
@@ -38,14 +38,14 @@ public class BlogViewController {
     public String getArticle(@PathVariable Long id, Model model){
         Article article = blogService.findById(id);
         model.addAttribute("article",new ArticleViewResponse(article));
-        return "article";
+        return "articles";
     }
 
     @GetMapping("/new-article/{id}")
     public String getAreticle(@PathVariable Long id, Model model) {
         Article article = blogService.findById(id);
         model.addAttribute("article", new ArticleViewResponse(article));
-        return "article";
+        return "articles";
     }
 
     @GetMapping("/new-article") // http://localhost:8080/new-article?id=1

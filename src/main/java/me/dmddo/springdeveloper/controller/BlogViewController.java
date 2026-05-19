@@ -20,7 +20,7 @@ public class BlogViewController {
     private final BlogService blogService;
 
     // 게시글 목록 뷰
-    @GetMapping("/article")
+    @GetMapping({"/article", "/articles"})
     public String getArticles(Model model) {
 
         List<ArticleResponse> articles =

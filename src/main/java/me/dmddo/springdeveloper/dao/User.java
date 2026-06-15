@@ -25,6 +25,9 @@ public class User implements UserDetails {
     @Column(name="email", nullable = false, unique = true)
     private String email;
 
+    @Column(name="nickname", nullable = false)
+    private String nickname;
+
     @Column(name="password")
     private String password;
 
@@ -34,8 +37,9 @@ public class User implements UserDetails {
     }
 
     @Builder
-    public User(String email, String password) {
+    public User(String email, String nickname, String password) {
         this.email = email;
+        this.nickname = nickname;
         this.password = password;
     }
 

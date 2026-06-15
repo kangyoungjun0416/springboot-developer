@@ -2,9 +2,11 @@ package me.dmddo.springdeveloper.controller;
 
 import lombok.RequiredArgsConstructor;
 import me.dmddo.springdeveloper.dao.Article;
+import me.dmddo.springdeveloper.dao.User;
 import me.dmddo.springdeveloper.dto.ArticleResponse;
 import me.dmddo.springdeveloper.dto.ArticleViewResponse;
 import me.dmddo.springdeveloper.service.BlogService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,10 +21,8 @@ public class BlogViewController {
 
     private final BlogService blogService;
 
-    // 게시글 목록 뷰
     @GetMapping("/article")
-    public String getArticles(Model model) {
-
+    public String getArticles(Model model, @AuthenticationPrincipal User user) {
         List<ArticleResponse> articles =
                 blogService.findAll()
                         .stream()
@@ -30,6 +30,7 @@ public class BlogViewController {
                         .toList();
 
         model.addAttribute("articles", articles);
+        model.addAttribute("nickname", user.getNickname());
 
         return "articleList";
     }
@@ -48,9 +49,9 @@ public class BlogViewController {
         return "articles";
     }
 
-    @GetMapping("/new-article") // http://localhost:8080/new-article?id=1
+    @GetMapping("/new-article")
     public String newArticle(@RequestParam(required = false) Long id, Model model) {
-        if (id != null) { // 수정 폼 페이지 요청하는 경우
+        if (id != null) {
             Article article = blogService.findById(id);
             model.addAttribute("article", new ArticleViewResponse(article));
         } else {

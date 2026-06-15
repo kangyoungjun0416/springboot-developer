@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<!-- Not Allowed Attribute Filtered ( xmlns:th="http://www.thymeleaf.org ") -->
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>블로그 글 목록</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css ">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
 </head>
 <body>
-<!-- Not Allowed Attribute Filtered ( mb-5 text-center) -->
 <div class="p-5 bg-light">
     <h1 class="mb-3">My Blog</h1>
     <h4 class="mb-3">블로그에 오신 것을 환영합니다.</h4>
+    <div class="text-right">
+        <span th:text="|환영합니다, ${nickname}님|"></span>
+    </div>
 </div>
 
 <div class="container">
@@ -34,3 +35,4 @@
     <button type="button" class="btn btn-secondary" onclick="location.href='/logout'">로그아웃</button>
 </div>
 </body>
+</html>

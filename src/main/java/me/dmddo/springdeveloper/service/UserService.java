@@ -16,6 +16,7 @@ public class UserService {
     public Long save(AddUserRequest dto) {
         return userRepository.save(User.builder()
                         .email(dto.getEmail())
+                        .nickname(dto.getNickname())
                         .password(bCryptPasswordEncoder.encode(dto.getPassword()))
                         .build()).getId();
     }
